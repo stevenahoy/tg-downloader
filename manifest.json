@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Media Downloader (Telegram + Blob)",
+  "version": "1.0.0",
+  "description": "Unduh media dari Telegram Web K dan blob di website lain.",
+  "minimum_chrome_version": "111",
+  "content_scripts": [
+    {
+      "matches": ["https://web.telegram.org/k/*"],
+      "js": ["telegram-downloader.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://web.telegram.org/k/*"],
+      "js": ["telegram-bulk.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*/*"],
+      "exclude_matches": ["https://web.telegram.org/*"],
+      "js": ["universal.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ]
+}
